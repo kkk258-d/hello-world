@@ -19,3 +19,4 @@
 
 - `.gitignore`：排除敏感信息、缓存与常见大文件。
 - `README.md`：项目说明。
+- `docs/commit-checklist.md`：提交前检查流程。
