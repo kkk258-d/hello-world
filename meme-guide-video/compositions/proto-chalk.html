@@ -1,0 +1,492 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "MaShan";
+      src: url("assets/fonts/MaShanZheng-Regular.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "KuaiLe";
+      src: url("assets/fonts/ZCOOLKuaiLe-Regular.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "NotoSC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #1d4637;
+      background-image:
+        radial-gradient(circle at 24% 16%, rgba(255, 255, 255, 0.06) 0 110px, transparent 120px),
+        radial-gradient(circle at 80% 68%, rgba(255, 255, 255, 0.05) 0 170px, transparent 180px),
+        radial-gradient(ellipse at 50% 36%, #265c4d 0%, #1d4637 58%, #143527 100%);
+      font-family: "NotoSC", sans-serif;
+      color: #f7f3e3;
+    }
+    #root * {
+      box-sizing: border-box;
+    }
+    .b-beat {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .b-frame {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .b-head {
+      position: absolute;
+      left: 128px;
+      top: 300px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 900;
+      font-size: 40px;
+      color: rgba(247, 243, 227, 0.9);
+      letter-spacing: 2px;
+    }
+    .b-head-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffd84d;
+    }
+    .b-stamp {
+      position: absolute;
+      left: 734px;
+      top: 322px;
+      width: 148px;
+      height: 148px;
+      border: 6px solid #ff7a6e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "KuaiLe", sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+      color: #ff9c92;
+      transform: rotate(-9deg);
+    }
+
+    .b-tline {
+      font-family: "MaShan", "KuaiLe", cursive;
+      font-weight: 400;
+      white-space: nowrap;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    /* beat 1 */
+    .b-t1 {
+      position: absolute;
+      left: 128px;
+      top: 462px;
+      font-size: 250px;
+      line-height: 0.96;
+      color: #f7f3e3;
+    }
+    .b-t2wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .b-t2 {
+      position: relative;
+      z-index: 1;
+      font-size: 250px;
+      line-height: 0.96;
+      color: #ffd84d;
+    }
+    .b-circle {
+      position: absolute;
+      left: -46px;
+      top: -16px;
+      width: 870px;
+      height: 330px;
+      z-index: 0;
+      overflow: visible;
+    }
+    .b-note1 {
+      position: absolute;
+      left: 130px;
+      top: 1042px;
+      font-family: "KuaiLe", sans-serif;
+      font-size: 64px;
+      line-height: 1.2;
+      color: #f7f3e3;
+    }
+    .b-underline {
+      position: absolute;
+      left: 128px;
+      top: 1130px;
+      width: 740px;
+      height: 26px;
+    }
+
+    /* beat 2 */
+    .b-h2 {
+      position: absolute;
+      left: 128px;
+      top: 300px;
+      font-family: "KuaiLe", sans-serif;
+      font-size: 62px;
+      color: #ffd84d;
+      line-height: 1;
+    }
+    .b-b2-a {
+      position: absolute;
+      left: 128px;
+      top: 398px;
+      font-family: "MaShan", "KuaiLe", cursive;
+      font-size: 152px;
+      line-height: 1;
+      color: #f7f3e3;
+      white-space: nowrap;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+    .b-b2-arrow {
+      position: absolute;
+      left: 168px;
+      top: 558px;
+      width: 120px;
+      height: 76px;
+    }
+    .b-b2-b {
+      position: absolute;
+      left: 124px;
+      top: 640px;
+      font-family: "MaShan", "KuaiLe", cursive;
+      font-size: 186px;
+      line-height: 1;
+      color: #ffd84d;
+      white-space: nowrap;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+    .b-quote {
+      position: absolute;
+      left: 130px;
+      top: 888px;
+      font-family: "KuaiLe", sans-serif;
+      font-size: 56px;
+      line-height: 1.42;
+      color: #f7f3e3;
+    }
+    .b-quote-em {
+      position: relative;
+      display: inline-block;
+      color: #ffd84d;
+    }
+    .b-quote-em svg {
+      position: absolute;
+      left: -6px;
+      bottom: -14px;
+      width: 100%;
+      height: 22px;
+      overflow: visible;
+    }
+    .b-cap-wrap {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      top: 1138px;
+      display: flex;
+      justify-content: center;
+    }
+    .b-cap {
+      font-family: "KuaiLe", sans-serif;
+      font-size: 42px;
+      line-height: 1.2;
+      color: #f7f3e3;
+      padding: 12px 22px 16px;
+      border: 4px solid rgba(247, 243, 227, 0.7);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+    }
+    .b-cap em {
+      font-style: normal;
+      color: #ff9c92;
+    }
+
+    /* beat 3 */
+    .b-formula1 {
+      position: absolute;
+      left: 128px;
+      top: 392px;
+      font-family: "MaShan", "KuaiLe", cursive;
+      font-size: 160px;
+      line-height: 1;
+      color: #f7f3e3;
+      white-space: nowrap;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+    .b-formula2 {
+      position: absolute;
+      left: 128px;
+      top: 584px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "MaShan", "KuaiLe", cursive;
+      font-size: 150px;
+      line-height: 1;
+      color: #f7f3e3;
+      white-space: nowrap;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+    .b-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 210px;
+      height: 172px;
+      padding: 0 16px;
+      border: 7px dashed #ffd84d;
+      border-radius: 22px;
+      color: #ff9c92;
+      font-size: 120px;
+      line-height: 1;
+    }
+    .b-use-label {
+      position: absolute;
+      left: 130px;
+      top: 854px;
+      font-family: "KuaiLe", sans-serif;
+      font-size: 54px;
+      color: #f7f3e3;
+    }
+    .b-tags {
+      position: absolute;
+      left: 122px;
+      top: 952px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .b-tag {
+      font-family: "KuaiLe", sans-serif;
+      font-size: 38px;
+      line-height: 1;
+      color: #f7f3e3;
+      padding: 14px 16px 16px;
+      border: 4px dashed rgba(247, 243, 227, 0.75);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+    .b-tag em {
+      font-style: normal;
+      color: #ffd84d;
+    }
+
+    /* chalk tray */
+    .b-tray {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 150px;
+      background: linear-gradient(#b97a3f, #8b5628);
+      border-top: 10px solid #d99a55;
+    }
+    .b-chalk {
+      position: absolute;
+      top: -28px;
+      height: 30px;
+      border-radius: 8px;
+      box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.18);
+    }
+    .b-chalk-1 {
+      left: 150px;
+      width: 150px;
+      background: #f7f3e3;
+      transform: rotate(-3deg);
+    }
+    .b-chalk-2 {
+      left: 330px;
+      width: 110px;
+      background: #ffd84d;
+      transform: rotate(2deg);
+    }
+    .b-chalk-3 {
+      left: 470px;
+      width: 96px;
+      background: #ff7a6e;
+      transform: rotate(-2deg);
+    }
+    .b-eraser {
+      position: absolute;
+      top: -46px;
+      right: 150px;
+      width: 150px;
+      height: 66px;
+      border-radius: 10px;
+      background: #e8ded0;
+      box-shadow: 0 8px 0 #2c4c40;
+    }
+    .b-eraser::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 26px;
+      border-radius: 0 0 10px 10px;
+      background: #c96f4a;
+    }
+  </style>
+
+  <div id="root" data-composition-id="proto-chalk" data-width="1080" data-height="1920">
+    <!-- ================= BEAT 1 : HOOK ================= -->
+    <div id="b-b1" class="clip b-beat" data-start="0" data-duration="2">
+      <svg class="b-frame" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore>
+        <rect x="34" y="34" width="1012" height="1852" rx="44" fill="none" stroke="rgba(247,243,227,0.42)" stroke-width="5" stroke-dasharray="16 14" />
+      </svg>
+      <div class="b-head"><span class="b-head-dot"></span>梗指南 · 第 01 课</div>
+
+      <div class="b-t1">
+        <div id="b-b1-l1">你不能</div>
+        <div class="b-t2wrap">
+          <svg id="b-b1-circle" class="b-circle" viewBox="0 0 870 330" aria-hidden="true" data-layout-ignore>
+            <path
+              d="M760 86 C 700 20 470 -6 232 22 C 70 42 8 108 22 176 C 40 262 236 306 470 300 C 686 294 836 240 842 160 C 848 100 780 54 700 36"
+              fill="none"
+              stroke="#ff7a6e"
+              stroke-width="9"
+              stroke-linecap="round"
+              pathLength="1"
+              stroke-dasharray="1 1.2" stroke-dashoffset="1.1"
+            />
+          </svg>
+          <div id="b-b1-l2" class="b-tline b-t2">骂我啊</div>
+        </div>
+      </div>
+
+      <div id="b-b1-note" class="b-note1">被这句话刷屏了？</div>
+      <svg id="b-b1-underline" class="b-underline" viewBox="0 0 740 26" aria-hidden="true" data-layout-ignore>
+        <path d="M6 16 C 130 4 250 22 380 12 C 500 3 620 20 734 10" fill="none" stroke="#ffd84d" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+      </svg>
+
+      <div class="b-tray" data-layout-ignore>
+        <div class="b-chalk b-chalk-1"></div>
+        <div class="b-chalk b-chalk-2"></div>
+        <div class="b-chalk b-chalk-3"></div>
+        <div class="b-eraser"></div>
+      </div>
+    </div>
+
+    <!-- ================= BEAT 2 : MEANING ================= -->
+    <div id="b-b2" class="clip b-beat" data-start="2" data-duration="2">
+      <svg class="b-frame" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore>
+        <rect x="34" y="34" width="1012" height="1852" rx="44" fill="none" stroke="rgba(247,243,227,0.42)" stroke-width="5" stroke-dasharray="16 14" />
+      </svg>
+      <div id="b-b2-stamp" class="b-stamp">划<br />重点</div>
+
+      <div id="b-b2-h" class="b-h2">① 翻译一下</div>
+      <div id="b-b2-a" class="b-b2-a">表面撒娇</div>
+      <svg id="b-b2-arrow" class="b-b2-arrow" viewBox="0 0 120 76" aria-hidden="true" data-layout-ignore>
+        <path d="M14 12 C 46 12 74 22 98 52" fill="none" stroke="#ff9c92" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+        <path d="M74 58 L 104 58 L 100 28" fill="none" stroke="#ff9c92" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+      </svg>
+      <div id="b-b2-b" class="b-b2-b">实际反讽</div>
+
+      <div id="b-b2-quote" class="b-quote">
+        「我被骂之后，<br />
+        <span class="b-quote-em"
+          >小脑袋会晕乎乎的～
+          <svg viewBox="0 0 660 22" aria-hidden="true" data-layout-ignore>
+            <path d="M4 12 C 90 2 170 20 260 10 C 350 2 430 18 520 10 C 580 5 620 12 656 8" fill="none" stroke="#ff7a6e" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+          </svg>
+        </span>
+        」
+      </div>
+
+      <div class="b-cap-wrap">
+        <div id="b-b2-cap" class="b-cap">翻译：这人<em>骂不得</em>，谁骂谁倒霉。</div>
+      </div>
+
+      <div class="b-tray" data-layout-ignore>
+        <div class="b-chalk b-chalk-1"></div>
+        <div class="b-chalk b-chalk-2"></div>
+        <div class="b-chalk b-chalk-3"></div>
+        <div class="b-eraser"></div>
+      </div>
+    </div>
+
+    <!-- ================= BEAT 3 : HOW TO USE ================= -->
+    <div id="b-b3" class="clip b-beat" data-start="4" data-duration="2">
+      <svg class="b-frame" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore>
+        <rect x="34" y="34" width="1012" height="1852" rx="44" fill="none" stroke="rgba(247,243,227,0.42)" stroke-width="5" stroke-dasharray="16 14" />
+      </svg>
+      <div id="b-b3-h" class="b-h2">② 万能句型</div>
+      <div id="b-b3-f1" class="b-formula1">你不能骂</div>
+      <div id="b-b3-f2" class="b-formula2">
+        <span>【</span>
+        <span id="b-b3-blank" class="b-blank">XX</span>
+        <span>】呀</span>
+      </div>
+
+      <div id="b-b3-label" class="b-use-label">把 XX 换成谁都能用：</div>
+      <div class="b-tags">
+        <div id="b-b3-tag1" class="b-tag"><em>说不得</em>的选手</div>
+        <div id="b-b3-tag2" class="b-tag"><em>破防</em>的闺蜜</div>
+        <div id="b-b3-tag3" class="b-tag"><em>你</em>自己</div>
+      </div>
+
+      <div class="b-cap-wrap">
+        <div id="b-b3-cap" class="b-cap">下次谁破防，就把这句<em>甩给他</em>。</div>
+      </div>
+
+      <div class="b-tray" data-layout-ignore>
+        <div class="b-chalk b-chalk-1"></div>
+        <div class="b-chalk b-chalk-2"></div>
+        <div class="b-chalk b-chalk-3"></div>
+        <div class="b-eraser"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    /* ---- beat 1 : hook ---- */
+    tl.fromTo("#b-b1-l1", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.04);
+    tl.fromTo("#b-b1-l2", { x: -70, opacity: 0, scale: 1.12 }, { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "power3.out" }, 0.16);
+    tl.fromTo("#b-b1-circle path", { strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 0.5);
+    tl.fromTo("#b-b1-note", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.62);
+    tl.fromTo("#b-b1-underline path", { strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 0.72);
+
+    /* ---- beat 2 : meaning ---- */
+    tl.fromTo("#b-b2-h", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 2.02);
+    tl.fromTo("#b-b2-stamp", { scale: 2.2, opacity: 0, rotation: -22 }, { scale: 1, opacity: 1, rotation: -9, duration: 0.32, ease: "back.out(1.7)" }, 2.28);
+    tl.fromTo("#b-b2-a", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 2.08);
+    tl.fromTo("#b-b2-arrow", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.out" }, 2.28);
+    tl.fromTo("#b-b2-arrow path", { strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: 0.34, ease: "power2.out" }, 2.28);
+    tl.fromTo("#b-b2-b", { scale: 1.35, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.36, ease: "back.out(1.6)" }, 2.4);
+    tl.fromTo("#b-b2-quote", { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 2.48);
+    tl.fromTo("#b-b2-quote svg path", { strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: 0.36, ease: "power2.out" }, 2.66);
+    tl.fromTo("#b-b2-cap", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 2.72);
+
+    /* ---- beat 3 : how to use ---- */
+    tl.fromTo("#b-b3-h", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 4.02);
+    tl.fromTo("#b-b3-f1", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 4.06);
+    tl.fromTo("#b-b3-f2", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.18);
+    tl.fromTo("#b-b3-blank", { scale: 0.6, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.34, ease: "back.out(1.9)" }, 4.34);
+    tl.fromTo("#b-b3-label", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 4.44);
+    tl.fromTo("#b-b3-tag1", { y: 46, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: -1.5, duration: 0.28, ease: "back.out(1.8)" }, 4.54);
+    tl.fromTo("#b-b3-tag2", { y: 46, opacity: 0, rotation: 5 }, { y: 0, opacity: 1, rotation: 1.5, duration: 0.28, ease: "back.out(1.8)" }, 4.64);
+    tl.fromTo("#b-b3-tag3", { y: 46, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: -1, duration: 0.28, ease: "back.out(1.8)" }, 4.74);
+    tl.fromTo("#b-b3-cap", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 4.86);
+
+    window.__timelines["proto-chalk"] = tl;
+  </script>
+</template>

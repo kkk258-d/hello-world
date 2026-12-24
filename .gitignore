@@ -35,6 +35,19 @@ Thumbs.db
 dist/
 build/
 
+# 本地生成的音频
+tts/output/
+**/tts/output/
+
+# HyperFrames 本地缓存、渲染工具与沙盒临时目录
+.hyperframes/
+.thumbnails/
+_ffbin/
+_hfcache/
+_hfhome/
+_tmp/
+.trae/
+
 # 压缩包、镜像和大体积二进制
 *.zip
 *.7z

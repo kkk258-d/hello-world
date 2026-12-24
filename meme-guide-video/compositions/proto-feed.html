@@ -1,0 +1,712 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoSC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f1f2f5;
+      font-family: "NotoSC", sans-serif;
+      color: #161823;
+    }
+    #root * {
+      box-sizing: border-box;
+    }
+    .c-beat {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f1f2f5;
+    }
+
+    /* phone chrome */
+    .c-status {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 54px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 38px;
+      font-weight: 800;
+      color: #161823;
+    }
+    .c-status-icons {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .c-bar {
+      width: 10px;
+      background: #161823;
+      border-radius: 4px;
+    }
+    .c-battery {
+      width: 64px;
+      height: 30px;
+      border: 4px solid #161823;
+      border-radius: 8px;
+      padding: 3px;
+      margin-left: 6px;
+    }
+    .c-battery i {
+      display: block;
+      width: 70%;
+      height: 100%;
+      background: #161823;
+      border-radius: 2px;
+    }
+    .c-inputbar {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 96px;
+      height: 108px;
+      background: #ffffff;
+      border: 2px solid #e3e5ea;
+      border-radius: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      font-size: 38px;
+      font-weight: 600;
+      color: #63666f;
+    }
+    .c-inputbar-right {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      color: #161823;
+      font-weight: 800;
+    }
+
+    /* video card */
+    .c-video {
+      position: absolute;
+      left: 100px;
+      top: 300px;
+      width: 880px;
+      border-radius: 40px;
+      background: #20242e;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(22, 24, 35, 0.2);
+    }
+    .c-video-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 3px, transparent 3.5px);
+      background-size: 38px 38px;
+    }
+    .c-pill {
+      position: absolute;
+      left: 28px;
+      top: 26px;
+      z-index: 3;
+      background: #fe2c55;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 1;
+      padding: 12px 20px 14px;
+      border-radius: 12px;
+    }
+    .c-rail {
+      position: absolute;
+      right: 24px;
+      top: 116px;
+      width: 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 3;
+    }
+    .c-rail-count {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .c-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      z-index: 4;
+    }
+    .c-progress i {
+      display: block;
+      width: 62%;
+      height: 100%;
+      background: #fe2c55;
+    }
+    .c-peng-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff9ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* animated groups behave as full-beat layers */
+    .c-comment1,
+    .c-author {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* comments */
+    .c-comments-head {
+      position: absolute;
+      left: 124px;
+      top: 678px;
+      font-size: 40px;
+      font-weight: 900;
+      color: #161823;
+    }
+    .c-comments-sort {
+      position: absolute;
+      right: 124px;
+      top: 678px;
+      font-size: 34px;
+      font-weight: 700;
+      color: #63666f;
+    }
+    .c-avatar {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      color: #ffffff;
+      background: #161823;
+    }
+    .c-name {
+      position: absolute;
+      font-size: 38px;
+      font-weight: 800;
+      color: #161823;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+    .c-badge {
+      background: #fe2c55;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 7px 12px 9px;
+      border-radius: 8px;
+    }
+    .c-ctext {
+      position: absolute;
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: #161823;
+      white-space: nowrap;
+    }
+    .c-meta {
+      position: absolute;
+      font-size: 32px;
+      font-weight: 600;
+      color: #63666f;
+      white-space: nowrap;
+    }
+    .c-like {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 32px;
+      font-weight: 700;
+      color: #63666f;
+    }
+    .c-reply {
+      position: absolute;
+      left: 228px;
+      top: 962px;
+      width: 752px;
+      background: #ffffff;
+      border: 2px solid #e6e8ec;
+      border-radius: 24px;
+      padding: 24px 28px;
+    }
+    .c-reply-name {
+      font-size: 34px;
+      font-weight: 800;
+      color: #161823;
+    }
+    .c-reply-text {
+      margin-top: 8px;
+      font-size: 42px;
+      font-weight: 800;
+      color: #161823;
+    }
+    .c-reply-text em {
+      font-style: normal;
+      color: #fe2c55;
+    }
+
+    /* caption card */
+    .c-cap-wrap {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      top: 1138px;
+      display: flex;
+      justify-content: center;
+    }
+    .c-cap {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: #ffffff;
+      border: 2px solid #e3e5ea;
+      border-radius: 24px;
+      padding: 16px 30px 18px;
+      box-shadow: 0 10px 26px rgba(22, 24, 35, 0.1);
+      white-space: nowrap;
+    }
+    .c-cap-tag {
+      background: #fe2c55;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 8px 14px 10px;
+      border-radius: 10px;
+    }
+    .c-cap-text {
+      font-size: 44px;
+      font-weight: 900;
+      color: #161823;
+    }
+
+    /* beat 1 video inner */
+    .c-v1-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 306px;
+      text-align: center;
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      line-height: 1;
+      z-index: 3;
+    }
+    .c-v1-title em {
+      font-style: normal;
+      color: #ffe24a;
+    }
+
+    /* beat 2 video inner */
+    .c-v2 {
+      top: 300px !important;
+      height: 344px;
+    }
+    .c-v2-t1 {
+      position: absolute;
+      left: 300px;
+      top: 92px;
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1.08;
+      color: #ffffff;
+      z-index: 3;
+    }
+    .c-v2-t1 em {
+      font-style: normal;
+      color: #ffe24a;
+    }
+    .c-v2-heart {
+      position: absolute;
+      right: 30px;
+      top: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      z-index: 3;
+    }
+
+    /* beat 3 search + card */
+    .c-search {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 760px;
+      height: 96px;
+      background: #ffffff;
+      border: 2px solid #e3e5ea;
+      border-radius: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px 0 28px;
+      gap: 16px;
+      box-shadow: 0 8px 22px rgba(22, 24, 35, 0.06);
+    }
+    .c-search-text {
+      flex: 1;
+      font-size: 40px;
+      font-weight: 700;
+      color: #161823;
+    }
+    .c-search-btn {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fe2c55;
+      padding-right: 12px;
+    }
+    .c-card {
+      position: absolute;
+      left: 110px;
+      top: 436px;
+      width: 780px;
+      background: #ffffff;
+      border: 2px solid #e3e5ea;
+      border-radius: 30px;
+      padding: 30px 36px 32px;
+      box-shadow: 0 14px 34px rgba(22, 24, 35, 0.1);
+    }
+    .c-card-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .c-card-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #161823;
+      color: #ffffff;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .c-card-name {
+      font-size: 38px;
+      font-weight: 800;
+      color: #161823;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .c-card-label {
+      margin-top: 22px;
+      font-size: 38px;
+      font-weight: 900;
+      color: #fe2c55;
+      line-height: 1;
+    }
+    .c-card-formula {
+      margin-top: 14px;
+      font-size: 78px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #161823;
+      white-space: nowrap;
+    }
+    .c-card-formula .c-xx {
+      display: inline-block;
+      background: #fe2c55;
+      color: #ffffff;
+      padding: 0 14px 6px;
+      border-radius: 12px;
+      line-height: 1.05;
+    }
+    .c-card-note {
+      margin-top: 16px;
+      font-size: 40px;
+      font-weight: 700;
+      color: #161823;
+      line-height: 1.3;
+    }
+    .c-use-label {
+      position: absolute;
+      left: 124px;
+      top: 872px;
+      font-size: 44px;
+      font-weight: 900;
+      color: #161823;
+    }
+    .c-chips {
+      position: absolute;
+      left: 122px;
+      top: 948px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .c-chip {
+      background: #ffffff;
+      border: 2px solid #e3e5ea;
+      border-radius: 999px;
+      padding: 14px 18px 16px;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+      color: #161823;
+      box-shadow: 0 8px 18px rgba(22, 24, 35, 0.08);
+      white-space: nowrap;
+    }
+    .c-chip em {
+      font-style: normal;
+      color: #fe2c55;
+    }
+  </style>
+
+  <div id="root" data-composition-id="proto-feed" data-width="1080" data-height="1920">
+    <!-- ================= BEAT 1 : HOOK ================= -->
+    <div id="c-b1" class="clip c-beat" data-start="0" data-duration="2">
+      <div class="c-status" data-layout-ignore>
+        <span>9:41</span>
+        <span class="c-status-icons" data-layout-ignore>
+          <span class="c-bar" style="height: 14px"></span>
+          <span class="c-bar" style="height: 20px"></span>
+          <span class="c-bar" style="height: 26px"></span>
+          <span class="c-bar" style="height: 32px"></span>
+          <span class="c-battery"><i></i></span>
+        </span>
+      </div>
+
+      <div id="c-b1-video" class="c-video" style="height: 512px" data-layout-allow-overflow>
+        <div class="c-video-pattern"></div>
+        <div class="c-pill" data-layout-ignore>热梗指南</div>
+        <div class="c-rail" data-layout-ignore>
+          <svg width="58" height="54" viewBox="0 0 24 22">
+            <path d="M12 21C12 21 2 14.6 2 7.8C2 4.4 4.6 2 7.8 2C9.7 2 11.2 3 12 4.4C12.8 3 14.3 2 16.2 2C19.4 2 22 4.4 22 7.8C22 14.6 12 21 12 21Z" fill="#fe2c55" />
+          </svg>
+          <div class="c-rail-count">12.8w</div>
+          <svg width="54" height="52" viewBox="0 0 24 24" style="margin-top: 14px">
+            <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="#ffffff" />
+          </svg>
+          <div class="c-rail-count">3402</div>
+        </div>
+
+        <div id="c-b1-peng" class="c-peng-circle" style="left: 310px; top: 40px; width: 260px; height: 260px">
+          <svg width="210" height="242" viewBox="0 0 400 460">
+            <ellipse cx="140" cy="428" rx="46" ry="20" fill="#ff9f1c" stroke="#151515" stroke-width="10" />
+            <ellipse cx="260" cy="428" rx="46" ry="20" fill="#ff9f1c" stroke="#151515" stroke-width="10" />
+            <path d="M200 30 C 310 30 352 130 352 240 C 352 360 296 436 200 436 C 104 436 48 360 48 240 C 48 130 90 30 200 30 Z" fill="#2e3440" stroke="#151515" stroke-width="12" />
+            <ellipse cx="200" cy="292" rx="102" ry="126" fill="#fff9ec" stroke="#151515" stroke-width="10" />
+            <ellipse cx="52" cy="276" rx="30" ry="82" fill="#2e3440" stroke="#151515" stroke-width="10" transform="rotate(14 52 276)" />
+            <ellipse cx="348" cy="276" rx="30" ry="82" fill="#2e3440" stroke="#151515" stroke-width="10" transform="rotate(-14 348 276)" />
+            <circle cx="118" cy="240" r="22" fill="#ff9db8" opacity="0.9" />
+            <circle cx="282" cy="240" r="22" fill="#ff9db8" opacity="0.9" />
+            <circle cx="148" cy="176" r="36" fill="#fff9ec" stroke="#151515" stroke-width="8" />
+            <circle cx="252" cy="176" r="36" fill="#fff9ec" stroke="#151515" stroke-width="8" />
+            <circle cx="158" cy="182" r="16" fill="#151515" />
+            <circle cx="242" cy="182" r="16" fill="#151515" />
+            <circle cx="163" cy="176" r="6" fill="#fff9ec" />
+            <circle cx="247" cy="176" r="6" fill="#fff9ec" />
+            <path d="M200 212 L 234 246 L 200 264 L 166 246 Z" fill="#ffb03a" stroke="#151515" stroke-width="8" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div id="c-b1-title" class="c-v1-title">你不能骂我<em>啊</em></div>
+        <div class="c-progress"><i></i></div>
+      </div>
+
+      <div id="c-b1-cmt" class="c-comment1">
+        <div class="c-comments-head" style="top: 846px">评论 3,402</div>
+        <div class="c-avatar" style="left: 124px; top: 926px; width: 80px; height: 80px; background: #ffd84d; color: #161823">张</div>
+        <div class="c-name" style="left: 228px; top: 920px">小张同学</div>
+        <div class="c-ctext" style="left: 228px; top: 978px">这什么新型撒娇？</div>
+        <div class="c-meta" style="left: 228px; top: 1058px">2 分钟前 · 回复</div>
+        <div class="c-like" style="right: 330px; top: 978px">
+          <svg width="40" height="36" viewBox="0 0 24 22"><path d="M12 21C12 21 2 14.6 2 7.8C2 4.4 4.6 2 7.8 2C9.7 2 11.2 3 12 4.4C12.8 3 14.3 2 16.2 2C19.4 2 22 4.4 22 7.8C22 14.6 12 21 12 21Z" fill="none" stroke="#63666f" stroke-width="2.4" /></svg>
+          <span>128</span>
+        </div>
+      </div>
+
+      <div class="c-inputbar" data-layout-ignore>
+        <span>说点什么…</span>
+        <span class="c-inputbar-right" data-layout-ignore>
+          <svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#161823" stroke-width="2.4" /><circle cx="9" cy="10" r="1.4" fill="#161823" /><circle cx="15" cy="10" r="1.4" fill="#161823" /><path d="M8 14.5c1.4 1.6 6.6 1.6 8 0" fill="none" stroke="#161823" stroke-width="2.2" stroke-linecap="round" /></svg>
+          <svg width="46" height="46" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="#fe2c55" stroke-width="3.4" stroke-linecap="round" /></svg>
+        </span>
+      </div>
+
+      <div class="c-cap-wrap">
+        <div id="c-b1-cap" class="c-cap"><span class="c-cap-tag">热评</span><span class="c-cap-text">评论区已经刷疯了。</span></div>
+      </div>
+    </div>
+
+    <!-- ================= BEAT 2 : MEANING ================= -->
+    <div id="c-b2" class="clip c-beat" data-start="2" data-duration="2">
+      <div class="c-status" data-layout-ignore>
+        <span>9:41</span>
+        <span class="c-status-icons" data-layout-ignore>
+          <span class="c-bar" style="height: 14px"></span>
+          <span class="c-bar" style="height: 20px"></span>
+          <span class="c-bar" style="height: 26px"></span>
+          <span class="c-bar" style="height: 32px"></span>
+          <span class="c-battery"><i></i></span>
+        </span>
+      </div>
+
+      <div id="c-b2-video" class="c-video c-v2" data-layout-allow-overflow>
+        <div class="c-video-pattern"></div>
+        <div class="c-pill" data-layout-ignore>热梗指南</div>
+        <div class="c-peng-circle" style="left: 44px; top: 86px; width: 204px; height: 204px">
+          <svg width="164" height="189" viewBox="0 0 400 460">
+            <ellipse cx="140" cy="428" rx="46" ry="20" fill="#ff9f1c" stroke="#151515" stroke-width="10" />
+            <ellipse cx="260" cy="428" rx="46" ry="20" fill="#ff9f1c" stroke="#151515" stroke-width="10" />
+            <path d="M200 30 C 310 30 352 130 352 240 C 352 360 296 436 200 436 C 104 436 48 360 48 240 C 48 130 90 30 200 30 Z" fill="#2e3440" stroke="#151515" stroke-width="12" />
+            <ellipse cx="200" cy="292" rx="102" ry="126" fill="#fff9ec" stroke="#151515" stroke-width="10" />
+            <ellipse cx="52" cy="276" rx="30" ry="82" fill="#2e3440" stroke="#151515" stroke-width="10" transform="rotate(14 52 276)" />
+            <ellipse cx="348" cy="276" rx="30" ry="82" fill="#2e3440" stroke="#151515" stroke-width="10" transform="rotate(-14 348 276)" />
+            <circle cx="118" cy="240" r="22" fill="#ff9db8" opacity="0.9" />
+            <circle cx="282" cy="240" r="22" fill="#ff9db8" opacity="0.9" />
+            <circle cx="148" cy="176" r="36" fill="#fff9ec" stroke="#151515" stroke-width="8" />
+            <circle cx="252" cy="176" r="36" fill="#fff9ec" stroke="#151515" stroke-width="8" />
+            <circle cx="158" cy="182" r="16" fill="#151515" />
+            <circle cx="242" cy="182" r="16" fill="#151515" />
+            <circle cx="163" cy="176" r="6" fill="#fff9ec" />
+            <circle cx="247" cy="176" r="6" fill="#fff9ec" />
+            <path d="M200 212 L 234 246 L 200 264 L 166 246 Z" fill="#ffb03a" stroke="#151515" stroke-width="8" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div id="c-b2-vtitle" class="c-v2-t1">你不能<br /><em>骂我啊</em></div>
+        <div class="c-v2-heart" data-layout-ignore>
+          <svg width="48" height="44" viewBox="0 0 24 22"><path d="M12 21C12 21 2 14.6 2 7.8C2 4.4 4.6 2 7.8 2C9.7 2 11.2 3 12 4.4C12.8 3 14.3 2 16.2 2C19.4 2 22 4.4 22 7.8C22 14.6 12 21 12 21Z" fill="#fe2c55" /></svg>
+          <span>12.8w</span>
+        </div>
+        <div class="c-progress"><i></i></div>
+      </div>
+
+      <div id="c-b2-head" class="c-comments-head">评论 3,402</div>
+      <div id="c-b2-sort" class="c-comments-sort" style="right: 196px">最热 ▾</div>
+
+      <div id="c-b2-author" class="c-author">
+        <div class="c-avatar" style="left: 124px; top: 772px; width: 80px; height: 80px">梗</div>
+        <div class="c-name" style="left: 228px; top: 768px">梗百科<span class="c-badge">作者</span></div>
+        <div id="c-b2-ctext" class="c-ctext" style="left: 228px; top: 836px">翻译：这人骂不得。</div>
+        <div class="c-meta" style="left: 228px; top: 916px">刚刚 · 回复</div>
+        <div class="c-like" style="right: 320px; top: 830px">
+          <svg width="40" height="36" viewBox="0 0 24 22"><path d="M12 21C12 21 2 14.6 2 7.8C2 4.4 4.6 2 7.8 2C9.7 2 11.2 3 12 4.4C12.8 3 14.3 2 16.2 2C19.4 2 22 4.4 22 7.8C22 14.6 12 21 12 21Z" fill="#fe2c55" /></svg>
+          <span>1.2w</span>
+        </div>
+      </div>
+
+      <div id="c-b2-reply" class="c-reply">
+        <div class="c-reply-name">小张同学</div>
+        <div class="c-reply-text">原来是在<em>阴阳</em>啊</div>
+      </div>
+
+      <div class="c-inputbar" data-layout-ignore>
+        <span>说点什么…</span>
+        <span class="c-inputbar-right" data-layout-ignore>
+          <svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#161823" stroke-width="2.4" /><circle cx="9" cy="10" r="1.4" fill="#161823" /><circle cx="15" cy="10" r="1.4" fill="#161823" /><path d="M8 14.5c1.4 1.6 6.6 1.6 8 0" fill="none" stroke="#161823" stroke-width="2.2" stroke-linecap="round" /></svg>
+          <svg width="46" height="46" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="#fe2c55" stroke-width="3.4" stroke-linecap="round" /></svg>
+        </span>
+      </div>
+
+      <div class="c-cap-wrap">
+        <div id="c-b2-cap" class="c-cap"><span class="c-cap-tag">课代表</span><span class="c-cap-text">表面撒娇，实际反讽。</span></div>
+      </div>
+    </div>
+
+    <!-- ================= BEAT 3 : HOW TO USE ================= -->
+    <div id="c-b3" class="clip c-beat" data-start="4" data-duration="2">
+      <div class="c-status" data-layout-ignore>
+        <span>9:41</span>
+        <span class="c-status-icons" data-layout-ignore>
+          <span class="c-bar" style="height: 14px"></span>
+          <span class="c-bar" style="height: 20px"></span>
+          <span class="c-bar" style="height: 26px"></span>
+          <span class="c-bar" style="height: 32px"></span>
+          <span class="c-battery"><i></i></span>
+        </span>
+      </div>
+
+      <div id="c-b3-search" class="c-search">
+        <svg width="40" height="40" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8" fill="none" stroke="#63666f" stroke-width="2.8" /><path d="M15.6 15.6L21 21" stroke="#63666f" stroke-width="2.8" stroke-linecap="round" /></svg>
+        <div class="c-search-text">你不能骂我啊</div>
+        <div class="c-search-btn">搜索</div>
+      </div>
+
+      <div id="c-b3-card" class="c-card">
+        <div class="c-card-head">
+          <div class="c-card-avatar">梗</div>
+          <div class="c-card-name">梗百科<span class="c-badge">作者</span></div>
+        </div>
+        <div class="c-card-label">万能用法</div>
+        <div class="c-card-formula">你不能骂【<span class="c-xx">XX</span>】呀</div>
+        <div class="c-card-note">XX 被骂之后，小脑袋会晕乎乎的～</div>
+      </div>
+
+      <div id="c-b3-label" class="c-use-label">换成谁都能用：</div>
+      <div class="c-chips">
+        <div id="c-b3-chip1" class="c-chip"><em>说不得</em>的选手</div>
+        <div id="c-b3-chip2" class="c-chip"><em>破防</em>的闺蜜</div>
+        <div id="c-b3-chip3" class="c-chip"><em>你</em>自己</div>
+      </div>
+
+      <div class="c-inputbar" data-layout-ignore>
+        <span>说点什么…</span>
+        <span class="c-inputbar-right" data-layout-ignore>
+          <svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#161823" stroke-width="2.4" /><circle cx="9" cy="10" r="1.4" fill="#161823" /><circle cx="15" cy="10" r="1.4" fill="#161823" /><path d="M8 14.5c1.4 1.6 6.6 1.6 8 0" fill="none" stroke="#161823" stroke-width="2.2" stroke-linecap="round" /></svg>
+          <svg width="46" height="46" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="#fe2c55" stroke-width="3.4" stroke-linecap="round" /></svg>
+        </span>
+      </div>
+
+      <div class="c-cap-wrap">
+        <div id="c-b3-cap" class="c-cap"><span class="c-cap-tag">学会了吗</span><span class="c-cap-text">下次评论区见。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    /* ---- beat 1 : hook ---- */
+    tl.fromTo("#c-b1-video", { y: -44, scale: 0.95 }, { y: 0, scale: 1, duration: 0.42, ease: "power3.out" }, 0);
+    tl.fromTo("#c-b1-peng", { y: 30, rotation: -6 }, { y: 0, rotation: 0, duration: 0.42, ease: "back.out(1.7)" }, 0.12);
+    tl.fromTo("#c-b1-title", { scale: 1.3, rotation: -2 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.16);
+    tl.fromTo("#c-b1-cmt", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.44);
+    tl.fromTo("#c-b1-cap", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.66);
+
+    /* ---- beat 2 : meaning ---- */
+    tl.fromTo("#c-b2-video", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 2.02);
+    tl.fromTo("#c-b2-vtitle", { scale: 1.16, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.6)" }, 2.14);
+    tl.fromTo("#c-b2-head", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 2.16);
+    tl.fromTo("#c-b2-sort", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 2.16);
+    tl.fromTo("#c-b2-author", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 2.28);
+    tl.fromTo("#c-b2-ctext", { scale: 1.12, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 2.42);
+    tl.fromTo("#c-b2-reply", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 2.56);
+    tl.fromTo("#c-b2-cap", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 2.78);
+
+    /* ---- beat 3 : how to use ---- */
+    tl.fromTo("#c-b3-search", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 4.02);
+    tl.fromTo("#c-b3-card", { y: 90, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "power3.out" }, 4.12);
+    tl.fromTo("#c-b3-label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 4.3);
+    tl.fromTo("#c-b3-chip1", { y: 44, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.9)" }, 4.4);
+    tl.fromTo("#c-b3-chip2", { y: 44, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.9)" }, 4.5);
+    tl.fromTo("#c-b3-chip3", { y: 44, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.9)" }, 4.6);
+    tl.fromTo("#c-b3-cap", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 4.78);
+
+    window.__timelines["proto-feed"] = tl;
+  </script>
+</template>

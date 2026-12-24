@@ -1,0 +1,14 @@
+{
+    "model":  "qwen-audio-3.1-tts-plus",
+    "language_hints":  [
+                           "zh"
+                       ],
+    "sample_rate":  24000,
+    "region":  "cn-beijing",
+    "format":  "wav",
+    "output_file":  "beat6.wav",
+    "voice":  "longanhuan_v3.1",
+    "text_file":  "E:\\智能体开发1\\meme-guide-video\\tts\\beat6.txt",
+    "instruction":  "年轻女生，刷到热梗时兴奋地跟朋友吐槽，语速偏快，俏皮得意，带点调侃和撒娇的味道。",
+    "endpoint":  ""
+}

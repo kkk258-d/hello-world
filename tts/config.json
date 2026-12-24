@@ -1,0 +1,13 @@
+{
+  "model": "qwen-audio-3.1-tts-plus",
+  "voice": "longanlingxin_v3.1",
+  "format": "wav",
+  "sample_rate": 24000,
+  "language_hints": ["zh"],
+  "instruction": "以温柔克制的女声朗读，语调清雅、略带怅惘，语速舒缓，句间稍作停顿，结尾轻轻收住。",
+  "enable_ssml": true,
+  "text_file": "source.ssml",
+  "region": "cn-beijing",
+  "endpoint": "",
+  "output_file": "hongloumeng-zanghua.wav"
+}
