@@ -1,0 +1,19 @@
+{
+  "name": "pi-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "^1.12.0",
+    "@earendil-works/pi-ai": "^1.12.0",
+    "@earendil-works/pi-durable": "^1.12.0",
+    "@earendil-works/pi-schema": "^1.12.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
